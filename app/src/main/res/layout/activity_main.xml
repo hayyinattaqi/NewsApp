@@ -11,39 +11,87 @@
         android:id="@+id/toolbar"
         layout="@layout/layout_toolbar" />
 
-    <ImageView
-        android:id="@+id/img_news"
-        android:layout_width="wrap_content"
-        android:layout_height="250dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
-        app:srcCompat="@drawable/mario"
-        tools:layout_constraintStart_toStartOf="parent"
-        tools:scaleType="centerCrop" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@android:color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
 
-    <TextView
-        android:id="@+id/txt_title_news"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:text="Mario Teguh dan Istri Dipolisikan atas Dugaan Penipuan & Penggelapan Rp5 M"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/img_news" />
+        <!-- Child TUNGGAL ScrollView -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/txt_content_news"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Jakarta, Insertlive - Motivator Mario Teguh dilaporkan ke polisi atas dugaan penipuan dan penggelapan. Mario Teguh dilaporkan sejak Juni lalu karena dituding melakukan penggelapan uang sebesar Rp5 miliar. Mario Teguh dilaporkan setelah dinilai tidak menjalankan kerja sama sesuai dengan perjanjian.  Ia dijadikan sebagai brand ambassador oleh sang pelapor. Pelapor pun berharap akan mendapatkan untung besar setelah menjadikan Mario Teguh sebagai BA-nya.  &quot;Rencananya, minggu depan baru klien kami dimintai keterangannya. Ada janji yang bersangkutan untuk meng-up skin care atau bisnis dari klien kami yang pada akhirnya itu tidak dilakukan sehingga klien kami mengalami kerugian cukup besar dan menggelontorkan sejumlah uang kepada yang bersangkutan sejumlah kurang lebih Rp5 miliar,&quot; papar Djamaludin. Mario Teguh disebut telah disomasi sebanyak tiga kali namun tak mendapat tanggapan. Hingga akhirnya pelapor memutuskan untuk membuat laporan polisi.  &quot;Kita sudah mensomasi yang bersangkutan tiga kali, tapi tidak ada tanggapan dari yang bersangkutan. Maka dari itu dengan terpaksa lah kita melakukan LP ini,&quot; kata sang pengacara."
-        android:textSize="14sp"
-        app:layout_constraintEnd_toEndOf="@id/txt_title_news"
-        app:layout_constraintStart_toStartOf="@id/txt_title_news"
-        app:layout_constraintTop_toBottomOf="@id/txt_title_news" />
+            <ImageView
+                android:id="@+id/img_news"
+                android:layout_width="wrap_content"
+                android:layout_height="250dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/mario"
+                tools:layout_constraintStart_toStartOf="parent"
+                tools:scaleType="centerCrop" />
+
+            <TextView
+                android:id="@+id/txt_title_news"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:text="@string/txtTitle"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/img_news" />
+
+            <TextView
+                android:id="@+id/txt_content_news"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/txtNews"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="@id/txt_title_news"
+                app:layout_constraintStart_toStartOf="@id/txt_title_news"
+                app:layout_constraintTop_toBottomOf="@id/txt_title_news" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5" />
+
+            <Button
+                android:id="@+id/btn_next"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:text="Selanjutnya"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/txt_title_news"
+                app:layout_constraintStart_toStartOf="@+id/guideline2"
+                app:layout_constraintTop_toBottomOf="@id/txt_content_news" />
+            <Button
+                android:id="@+id/btn_prev"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:text="Sebelumnya"
+                app:layout_constraintBottom_toBottomOf="@+id/btn_next"
+                app:layout_constraintEnd_toStartOf="@+id/guideline2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txt_content_news" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
